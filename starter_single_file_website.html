@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Website Starter - Nama Anda</title>
+  <style>
+    :root{--accent:#0ea5a4;--bg:#0f172a;--card:#0b1220;--muted:#94a3b8}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071029 0%,#071a2b 100%);color:#e6eef6;line-height:1.5}
+    .container{max-width:980px;margin:32px auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;color:#042029}
+    nav a{color:var(--muted);text-decoration:none;margin-left:16px}
+    .hero{display:grid;grid-template-columns:1fr;gap:18px;align-items:center;margin-top:28px}
+    .card{background:rgba(255,255,255,0.03);padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    h1{margin:0 0 8px 0;font-size:clamp(22px,4vw,36px)}
+    p.lead{color:var(--muted);margin:0 0 18px 0}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--accent);color:#042029;text-decoration:none;font-weight:600}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+    footer{margin-top:28px;color:var(--muted);font-size:14px;text-align:center}
+    /* simple responsive navbar toggle */
+    .mobile-toggle{display:none}
+    @media (max-width:720px){
+      nav{display:none}
+      .mobile-toggle{display:inline-block}
+      header{align-items:flex-start}
+    }
+    .contact-row{display:flex;flex-direction:row;gap:12px}
+    @media (max-width:520px){.contact-row{flex-direction:column}}
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">WS</div>
+        <div>
+          <div style="font-weight:700">Nama Anda</div>
+          <div class="muted" style="font-size:13px">Slogan singkat atau profesi</div>
+        </div>
+      </div>
+      <div>
+        <button class="mobile-toggle" onclick="toggleNav()">☰</button>
+        <nav id="mainNav">
+          <a href="#home">Home</a>
+          <a href="#about">Tentang</a>
+          <a href="#services">Layanan</a>
+          <a href="#contact">Kontak</a>
+        </nav>
+      </div>
+    </header>
+
+    <section id="home" class="hero card">
+      <div>
+        <h1>Halo — saya bantu buat website profesional untukmu</h1>
+        <p class="lead">Template ini adalah starter single-file (HTML/CSS/JS). Cocok untuk portofolio, bisnis kecil, atau landing page produk.</p>
+        <a class="btn" href="#contact">Hubungi Saya</a>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Ringan & Cepat</h3>
+          <p class="muted">Tanpa dependensi eksternal — buka file ini langsung di browser.</p>
+        </div>
+        <div class="card">
+          <h3>Responsif</h3>
+          <p class="muted">Tata letak fleksibel yang bekerja di ponsel dan desktop.</p>
+        </div>
+        <div class="card">
+          <h3>Mudah Dikustom</h3>
+          <p class="muted">Ganti warna, teks, atau tambahkan gambar — mudah diubah.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="card" style="margin-top:18px">
+      <h2>Tentang</h2>
+      <p class="muted">Tulis sedikit biodata, layanan, atau misi bisnismu di sini. Contoh: saya membuat website, desain UI, dan solusi digital.</p>
+    </section>
+
+    <section id="services" class="card">
+      <h2>Layanan</h2>
+      <div class="grid">
+        <div>
+          <h4>Desain UI/UX</h4>
+          <p class="muted">Prototype dan desain antarmuka modern.</p>
+        </div>
+        <div>
+          <h4>Website Satu Halaman</h4>
+          <p class="muted">Landing page atau portofolio cepat.</p>
+        </div>
+        <div>
+          <h4>Deploy & Hosting</h4>
+          <p class="muted">Bantuan pasang ke Vercel / Netlify / GitHub Pages.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>Kontak</h2>
+      <p class="muted">Isi form ini atau kirim email langsung ke <strong>email@contoh.com</strong>.</p>
+      <div class="contact-row" style="margin-top:12px">
+        <div style="flex:1">
+          <input id="name" placeholder="Nama" />
+          <input id="email" placeholder="Email" style="margin-top:8px" />
+        </div>
+        <div style="flex:1">
+          <textarea id="message" rows="4" placeholder="Pesan" style="resize:vertical"></textarea>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <button class="btn" onclick="submitForm()">Kirim Pesan</button>
+        <span id="status" style="margin-left:12px" class="muted"></span>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Nama Anda — Dibuat dengan ♥
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function toggleNav(){
+      const n = document.getElementById('mainNav');
+      if(n.style.display==='block') n.style.display=''; else n.style.display='block';
+    }
+    function submitForm(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      const status = document.getElementById('status');
+      if(!name || !email || !msg){ status.textContent='Isi semua field terlebih dahulu.'; return; }
+      // Tidak ada backend — contoh: tampilkan pesan sukses
+      status.textContent = 'Terima kasih, pesanmu sudah (contoh) terkirim!';
+      // Jika mau, kita bisa hubungkan form ini ke layanan seperti Formspree, Netlify Forms, atau webhook.
+    }
+  </script>
+</body>
+</html>
